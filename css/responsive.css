@@ -54,3 +54,7 @@
 @media (min-width: 1200px) {
   .catalog-products .products-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* Доступность: skip link появляется при фокусе, а не скрывается display:none. */
+.skip-link { position: absolute; left: 16px; top: -100px; z-index: 100; padding: 12px 20px; background: white; color: #003f86; border: 2px solid currentColor; }
+.skip-link:focus { top: 8px; }
