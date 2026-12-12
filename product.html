@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Характеристики настольной лампы: LED, регулировка света, питание USB-C.">
+<title>Настольная лампа — ShopProject</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/main.js" defer>
+</script>
+</head>
+<body id="top">
+<header class="site-header">
+<div class="site-header__inner">
+<a class="site-header__logo" href="index.html">ShopProject</a>
+<nav class="site-nav" aria-label="Основная навигация">
+<ul class="site-nav__list">
+<li class="site-nav__item">
+<a class="site-nav__link" href="index.html">Главная</a>
+</li>
+<li class="site-nav__item">
+<a class="site-nav__link" href="catalog.html">Каталог</a>
+</li>
+<li class="site-nav__item">
+<a class="site-nav__link site-nav__link--active" href="product.html" aria-current="page">Товар</a>
+</li>
+<li class="site-nav__item">
+<a class="site-nav__link" href="order.html">Заявка</a>
+</li>
+<li class="site-nav__item">
+<a class="site-nav__link" href="contacts.html">Контакты</a>
+</li>
+<li class="site-nav__item">
+<a class="site-nav__link" href="index.html#advantages">Преимущества</a>
+</li>
+</ul>
+</nav>
+</div>
+</header>
+<main class="page" id="main-content">
+<nav class="breadcrumbs" aria-label="Хлебные крошки">
+<ol class="breadcrumbs__list">
+<li class="breadcrumbs__item">
+<a href="index.html">Главная</a>
+</li>
+<li class="breadcrumbs__item">
+<a href="catalog.html">Каталог</a>
+</li>
+<li class="breadcrumbs__item">
+<span aria-current="page">Настольная лампа</span>
+</li>
+</ol>
+</nav>
+<h1 class="page__title">Настольная лампа</h1>
+<section class="product-detail" aria-labelledby="detail-title">
+<img class="product-detail__image" src="images/lamp.svg" width="480" height="320" alt="Синяя настольная лампа на круглой подставке">
+<div class="product-detail__content">
+<h2 class="product-detail__title" id="detail-title">Свет для ваших идей</h2>
+<p>Направляйте свет туда, где он нужен. Лаконичная лампа с устойчивой подставкой для чтения и спокойной работы.</p>
+<p class="product-detail__price">2 490 ₽</p>
+<p>В наличии · Гарантия 12 месяцев</p>
+<button class="button button--primary product-card__button" type="button" data-product="Настольная лампа">Заказать в один клик</button> <a href="order.html">Перейти к заявке</a>
+</div>
+</section>
+<section class="section">
+<h2 class="section__title">Характеристики</h2>
+<div class="table-scroll" role="region" aria-label="Характеристики лампы" tabindex="0">
+<table class="spec-table">
+<caption class="spec-table__caption">Технические параметры</caption>
+<thead>
+<tr>
+<th scope="col">Параметр</th>
+<th scope="col">Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Источник света</th>
+<td>LED, 8 Вт</td>
+</tr>
+<tr>
+<th scope="row">Температура света</th>
+<td>3000–5000 К</td>
+</tr>
+<tr>
+<th scope="row">Питание</th>
+<td>USB-C, 5 В</td>
+</tr>
+<tr>
+<th scope="row">Материал</th>
+<td>Металл и пластик</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<p>
+<a href="contacts.html#delivery">Условия доставки</a>
+</p>
+<p class="success-message" id="success-message" role="status" hidden>Демонстрационная заявка принята. Данные не отправлены на сервер.</p>
+</main>
+<footer class="site-footer">
+<div class="site-footer__inner">
+<p>© 2026 ShopProject · Учебный интернет-магазин</p>
+<a href="contacts.html#delivery">Доставка и самовывоз</a>
+<a href="#top">В начало страницы</a>
+</div>
+</footer>
+<dialog class="order-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
+<h2 class="order-dialog__title" id="order-dialog-title">Оформление заявки</h2>
+<form class="order-form" id="order-form" action="#" method="post" novalidate>
+<p class="order-form__note">Учебная демонстрация: данные никуда не отправляются. Обязательные поля отмечены *.</p>
+<input id="selected-product" name="product" type="hidden" >
+<fieldset class="order-form__group">
+<legend class="order-form__legend">Контактные данные</legend>
+<div class="order-form__field">
+<label class="order-form__label" for="order-name">Имя *</label>
+<input class="order-form__input" id="order-name" name="name" type="text" autocomplete="given-name" minlength="2" required>
+</div>
+<div class="order-form__field">
+<label class="order-form__label" for="order-email">E-mail *</label>
+<input class="order-form__input" id="order-email" name="email" type="email" autocomplete="email" required>
+</div>
+<div class="order-form__field">
+<label class="order-form__label" for="order-phone">Телефон *</label>
+<input class="order-form__input" id="order-phone" name="phone" type="tel" autocomplete="tel" pattern="[+]7 [(][0-9]{3}[)] [0-9]{3}-[0-9]{2}-[0-9]{2}" aria-describedby="order-phone-hint" required>
+<small class="order-form__hint" id="order-phone-hint">Формат: +7 (900) 000-00-00</small>
+</div>
+</fieldset>
+<div class="order-form__field">
+<label class="order-form__label" for="order-date">Желаемая дата связи</label>
+<input class="order-form__input" id="order-date" name="date" type="date">
+</div>
+<div class="order-form__field">
+<label class="order-form__label" for="order-topic">Тема обращения *</label>
+<select class="order-form__input" id="order-topic" name="topic" required>
+<option value="">Выберите тему</option>
+<option value="order">Заказ товара</option>
+<option value="consultation">Консультация</option>
+<option value="delivery">Доставка</option>
+</select>
+</div>
+<div class="order-form__field">
+<label class="order-form__label" for="order-comment">Комментарий</label>
+<textarea class="order-form__input" id="order-comment" name="comment" rows="3" maxlength="1000">
+</textarea>
+</div>
+<div class="order-form__field order-form__field--agreement">
+<input id="order-agreement" name="agreement" type="checkbox" required>
+<label for="order-agreement">Согласен на обработку персональных данных *</label>
+</div>
+<div class="order-form__actions">
+<button class="button button--secondary" id="close-order-dialog" type="button">Закрыть</button>
+<button class="button button--primary" type="submit">Отправить заявку</button>
+<button class="button" type="button" disabled>Онлайн-оплата недоступна</button>
+</div>
+</form>
+</dialog>
+<a class="back-to-top" href="#top" aria-label="Наверх">↑</a>
+</body>
+</html>
