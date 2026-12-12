@@ -6,10 +6,12 @@
 <meta name="description" content="Товары для уютного рабочего места: лампа, блокнот и термокружка.">
 <title>Главная — ShopProject</title>
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
 <script src="js/main.js" defer>
 </script>
 </head>
 <body id="top">
+<a class="skip-link" href="#main-content">Перейти к содержимому</a>
 <header class="site-header">
 <div class="site-header__inner">
 <a class="site-header__logo" href="index.html">ShopProject</a>
@@ -37,7 +39,7 @@
 </nav>
 </div>
 </header>
-<main class="page" id="main-content">
+<main class="page" id="main-content" tabindex="-1">
 <section class="hero">
 <div class="hero__content">
 <p class="hero__eyebrow">Детали для каждого дня</p>
@@ -45,7 +47,10 @@
 <p class="hero__text">Полезные вещи для работы, учёбы и небольших пауз. Соберите рабочее место, к которому хочется возвращаться.</p>
 <a class="button button--primary" href="#popular">Выбрать товары</a>
 </div>
-<img class="hero__image" src="images/lamp.svg" alt="Настольная лампа с регулируемым плафоном" width="480" height="320">
+<picture class="hero__picture">
+<source type="image/png" srcset="images/lamp-480.png 480w, images/lamp-960.png 960w" sizes="(min-width: 768px) 45vw, 100vw">
+<img class="hero__image" src="images/lamp.svg" alt="Настольная лампа с регулируемым плафоном" width="480" height="320" fetchpriority="high">
+</picture>
 </section>
 <section class="section" id="popular">
 <h2 class="section__title">Популярные товары</h2>
