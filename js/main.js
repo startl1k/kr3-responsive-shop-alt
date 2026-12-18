@@ -1,136 +1,196 @@
 'use strict';
-
-// Mobile navigation keeps native button semantics and supports Escape.
-const menuToggle = document.querySelector('.menu-toggle');
-const navigation = document.getElementById('site-nav');
-function closeMenu(restoreFocus = false) {
-  navigation?.classList.remove('is-open');
-  menuToggle?.setAttribute('aria-expanded', 'false');
-  if (restoreFocus) menuToggle?.focus();
-}
-menuToggle?.addEventListener('click', () => {
-  const open = menuToggle.getAttribute('aria-expanded') !== 'true';
-  menuToggle.setAttribute('aria-expanded', String(open));
-  navigation.classList.toggle('is-open', open);
+const orderDialog = document.getElementById('order-dialog');
+const selectedProductInput = document.getElementById('selected-product');
+const successMessage = document.getElementById('success-message');
+document.querySelectorAll('.product-card__button').forEach(button => {
+  button.addEventListener('click', () => {
+    selectedProductInput.value = button.dataset.product;
+    successMessage.hidden = true;
+    orderDialog.showModal();
+  });
 });
-navigation?.addEventListener('click', event => {
-  if (event.target.closest('a')) closeMenu();
+document.getElementById('close-order-dialog')?.addEventListener('click', () => orderDialog.close());
+document.querySelectorAll('.order-form').forEach(form => {
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const controls = Array.from(form.elements).filter(control => control.willValidate);
+    controls.forEach(control => control.toggleAttribute('data-checked', true));
+    controls.forEach(control => control.setAttribute('aria-invalid', String(!control.checkValidity())));
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    form.reset();
+    controls.forEach(control => control.removeAttribute('aria-invalid'));
+    if (orderDialog.open) orderDialog.close();
+    successMessage.hidden = false;
+    successMessage.scrollIntoView({ block: 'nearest' });
+  });
+  form.addEventListener('input', event => {
+    if (event.target.name === 'name') event.target.setCustomValidity('');
+    if (event.target.hasAttribute('aria-invalid')) event.target.setAttribute('aria-invalid', String(!event.target.checkValidity()));
+  });
+  form.addEventListener('reset', () => {
+    form.elements.name.setCustomValidity('');
+    form.querySelectorAll('[aria-invalid]').forEach(control => control.removeAttribute('aria-invalid'));
+  });
 });
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && menuToggle?.getAttribute('aria-expanded') === 'true') closeMenu(true);
-});
-window.matchMedia('(min-width: 901px)').addEventListener('change', () => closeMenu());
-
-const filterToggle = document.querySelector('.mobile-filter-toggle');
-filterToggle?.addEventListener('click', () => {
-  const open = filterToggle.getAttribute('aria-expanded') !== 'true';
-  filterToggle.setAttribute('aria-expanded', String(open));
-  document.getElementById('filters-panel').classList.toggle('is-open', open);
-});
-
-// Catalog content remains available in the initial HTML without JavaScript.
-const filters = document.getElementById('filters-form');
-const grid = document.getElementById('catalog-grid');
-const sorting = document.getElementById('sort');
-const cards = grid ? Array.from(grid.querySelectorAll('.product-card')) : [];
-function applyFilters() {
-  if (!filters || !filters.checkValidity()) return;
-  const category = filters.elements.category.value;
-  const query = filters.elements.search.value.trim().toLocaleLowerCase('ru');
-  const maxPrice = filters.elements.price.value === '' ? Infinity : Number(filters.elements.price.value);
+const filtersForm = document.getElementById('filters-form');
+function applyFilters(reset = false) {
+  const category = reset ? 'all' : filtersForm.elements.category.value;
+  const max = reset || filtersForm.elements.price.value === '' ? Infinity : Number(filtersForm.elements.price.value);
   let count = 0;
-  cards.forEach(card => {
-    const matches = (category === 'all' || card.dataset.category === category)
-      && Number(card.dataset.price) <= maxPrice
-      && card.dataset.name.includes(query);
-    card.hidden = !matches;
-    if (matches) count += 1;
+  document.querySelectorAll('.catalog-products .product-card').forEach(card => {
+    card.hidden = !((category === 'all' || card.dataset.category === category) && Number(card.dataset.price) <= max);
+    if (!card.hidden) count += 1;
   });
   document.getElementById('filter-count').textContent = 'Найдено товаров: ' + count;
-  document.getElementById('empty-state').hidden = count !== 0;
 }
-filters?.addEventListener('submit', event => { event.preventDefault(); applyFilters(); });
-filters?.addEventListener('input', applyFilters);
-filters?.addEventListener('change', applyFilters);
-filters?.addEventListener('reset', () => {
-  sorting.value = 'default';
-  cards.forEach(card => grid.append(card));
-  // Native reset restores values after the event handler returns.
-  setTimeout(applyFilters, 0);
-});
-document.getElementById('empty-reset')?.addEventListener('click', () => filters.reset());
-sorting?.addEventListener('change', () => {
-  const ordered = [...cards];
-  if (sorting.value === 'price-asc') ordered.sort((a, b) => Number(a.dataset.price) - Number(b.dataset.price));
-  if (sorting.value === 'price-desc') ordered.sort((a, b) => Number(b.dataset.price) - Number(a.dataset.price));
-  if (sorting.value === 'name') ordered.sort((a, b) => a.dataset.name.localeCompare(b.dataset.name, 'ru'));
-  ordered.forEach(card => grid.append(card));
-});
+filtersForm?.addEventListener('submit', event => { event.preventDefault(); applyFilters(); });
+filtersForm?.addEventListener('reset', () => applyFilters(true));
 
-const products = window.KEYFORM_PRODUCTS || [];
-const params = new URLSearchParams(window.location.search);
-const rubles = price => new Intl.NumberFormat('ru-RU').format(price) + ' ₽';
-const detailName = document.getElementById('detail-name');
-if (detailName) {
-  const requestedId = params.get('id');
-  const product = products.find(item => item.id === requestedId) || (!requestedId ? products[0] : null);
-  if (product) {
-    detailName.textContent = product.name;
-    document.getElementById('product-crumb').textContent = product.name;
-    document.getElementById('detail-category').textContent = product.category;
-    document.getElementById('detail-description').textContent = product.description;
-    document.getElementById('detail-price').textContent = rubles(product.price);
-    document.getElementById('detail-spec').textContent = product.spec;
-    const image = document.getElementById('detail-image');
-    image.src = 'images/' + product.image;
-    image.alt = product.name;
-    document.getElementById('detail-order').href = 'order.html?product=' + encodeURIComponent(product.id);
-    document.title = product.name + ' — KEYFORM';
-  } else {
-    detailName.textContent = 'Товар не найден';
-    document.getElementById('product-crumb').textContent = 'Товар не найден';
-    document.getElementById('detail-description').textContent = 'Этой позиции нет в каталоге. Вернитесь к списку и выберите подходящие комплектующие.';
-    document.getElementById('detail-price').hidden = true;
-    document.querySelector('.spec-list').hidden = true;
-    document.querySelector('.detail-art').hidden = true;
-    const link = document.getElementById('detail-order');
-    link.href = 'catalog.html';
-    link.textContent = 'Вернуться в каталог ↗';
-    document.title = 'Товар не найден — KEYFORM';
-  }
+// Keep sticky offsets correct when the navigation wraps or text is zoomed.
+const header = document.querySelector('.site-header');
+if (header) {
+  const updateHeaderHeight = () => document.documentElement.style.setProperty('--header-height', `${header.offsetHeight}px`);
+  updateHeaderHeight();
+  new ResizeObserver(updateHeaderHeight).observe(header);
 }
 
-const requestForm = document.getElementById('request-form');
-function prefillRequest() {
-  if (!requestForm) return;
-  const service = params.get('service');
-  if (['build', 'tune', 'care', 'parts'].includes(service)) requestForm.elements.service.value = service;
-  const product = products.find(item => item.id === params.get('product'));
-  if (product) {
-    requestForm.elements.service.value = 'parts';
-    document.getElementById('selected-product-field').hidden = false;
-    document.getElementById('selected-product').value = product.name + ' — ' + rubles(product.price);
-  }
+// Format digits without inserting sample personal data into the submitted fields.
+function formatPhone(value) {
+  let digits = value.replace(/\D/g, '');
+  if (!digits) return '';
+  if (digits[0] === '8') digits = '7' + digits.slice(1);
+  if (digits[0] !== '7') digits = '7' + digits;
+  digits = digits.slice(0, 11);
+  const number = digits.slice(1);
+  let formatted = '+7';
+  if (number.length) formatted += ' (' + number.slice(0, 3);
+  if (number.length >= 3) formatted += ') ';
+  if (number.length > 3) formatted += number.slice(3, 6);
+  if (number.length > 6) formatted += '-' + number.slice(6, 8);
+  if (number.length > 8) formatted += '-' + number.slice(8, 10);
+  return formatted;
 }
-prefillRequest();
-requestForm?.addEventListener('submit', event => {
-  event.preventDefault();
-  ['name', 'message'].forEach(name => {
-    const field = requestForm.elements[name];
-    field.value = field.value.trim();
-    field.setCustomValidity(field.value.length < field.minLength ? 'Пожалуйста, добавьте больше информации.' : '');
+document.querySelectorAll('input[type="tel"]').forEach(input => {
+  // When Backspace reaches formatting, delete a digit, not an auto-restored bracket.
+  input.addEventListener('beforeinput', event => {
+    if (!['deleteContentBackward', 'deleteContentForward'].includes(event.inputType)) return;
+    const start = input.selectionStart;
+    if (start !== input.selectionEnd) return;
+    const backwards = event.inputType === 'deleteContentBackward';
+    let index = backwards ? start - 1 : start;
+    while (index >= 0 && index < input.value.length && /\D/.test(input.value[index])) index += backwards ? -1 : 1;
+    if (index >= 0 && index < input.value.length) input.setSelectionRange(index, index + 1);
   });
-  if (!requestForm.reportValidity()) return;
-  requestForm.hidden = true;
-  requestForm.reset();
-  prefillRequest();
-  const success = document.getElementById('form-success');
-  success.hidden = false;
-  success.focus();
+  input.addEventListener('input', () => {
+    const raw = input.value;
+    const cursor = input.selectionStart ?? raw.length;
+    let digitCount = (raw.slice(0, cursor).match(/\d/g) || []).length;
+    const digits = raw.replace(/\D/g, '');
+    if (digits && !/^[78]/.test(digits)) digitCount += 1;
+    input.value = formatPhone(raw);
+    let position = 0;
+    let seen = 0;
+    while (position < input.value.length && seen < digitCount) {
+      if (/\d/.test(input.value[position])) seen += 1;
+      position += 1;
+    }
+    // Skip automatically inserted punctuation to keep typing natural.
+    while (position < input.value.length && /\D/.test(input.value[position])) position += 1;
+    input.setSelectionRange(position, position);
+    if (input.hasAttribute('aria-invalid')) input.setAttribute('aria-invalid', String(!input.checkValidity()));
+  });
 });
-requestForm?.addEventListener('input', event => event.target.setCustomValidity?.(''));
-document.getElementById('new-request')?.addEventListener('click', () => {
-  document.getElementById('form-success').hidden = true;
-  requestForm.hidden = false;
-  requestForm.elements.name.focus();
+
+// Do not let whitespace-only names satisfy the native minlength rule.
+document.querySelectorAll('.order-form').forEach(form => {
+  form.addEventListener('submit', () => {
+    const field = form.elements.name;
+    field.value = field.value.trim();
+    field.setCustomValidity(field.value.length < 2 ? 'Введите имя: не менее двух символов.' : '');
+  }, { capture: true });
 });
+
+// One product template, with catalog data shared by detail and request pages.
+const catalogProducts = window.SHOP_PRODUCTS || [];
+const productId = new URLSearchParams(window.location.search).get('id');
+const productName = document.getElementById('product-name');
+if (productName) {
+  const product = catalogProducts.find(item => item.id === (productId || 'lamp'));
+  const crumb = document.getElementById('product-crumb');
+  if (!product) {
+    productName.textContent = 'Товар не найден';
+    crumb.textContent = 'Товар не найден';
+    document.title = 'Товар не найден — Рабочее место';
+    document.querySelector('meta[name="description"]').content = 'Этого товара нет в каталоге магазина Рабочее место.';
+    ['.product-detail', '#product-specifications', '#reviews', '.product-faq'].forEach(selector => {
+      document.querySelector(selector).hidden = true;
+    });
+    const message = document.createElement('p');
+    message.textContent = 'Этой позиции нет в каталоге. ';
+    const link = document.createElement('a');
+    link.href = 'catalog.html';
+    link.textContent = 'Вернуться к товарам';
+    message.append(link);
+    productName.after(message);
+  } else {
+    productName.textContent = product.name;
+    crumb.textContent = product.name;
+    document.title = product.name + ' — Рабочее место';
+    document.querySelector('meta[name="description"]').content = product.description;
+    document.getElementById('detail-title').textContent = product.heading;
+    document.getElementById('product-description').textContent = product.description;
+    document.querySelector('.product-detail__price').textContent = new Intl.NumberFormat('ru-RU').format(product.price) + ' ₽';
+    const image = document.querySelector('.product-detail__image');
+    image.src = product.image;
+    image.alt = product.name;
+    document.querySelector('.product-detail .product-card__button').dataset.product = product.name;
+    const requestUrl = 'order.html?product=' + encodeURIComponent(product.id);
+    document.getElementById('product-request').href = requestUrl;
+    document.getElementById('product-question').href = requestUrl;
+    const rows = product.specs.map(([label, value]) => {
+      const row = document.createElement('tr');
+      const heading = document.createElement('th');
+      heading.scope = 'row';
+      heading.textContent = label;
+      const cell = document.createElement('td');
+      cell.textContent = value;
+      row.append(heading, cell);
+      return row;
+    });
+    document.querySelector('.spec-table tbody').replaceChildren(...rows);
+    if (product.id !== 'lamp') {
+      document.getElementById('product-availability').textContent = 'Демонстрационный товар · Комплектацию уточняйте в заявке';
+      document.getElementById('reviews-title').textContent = 'Отзывы о товаре';
+      const reviews = document.querySelector('#reviews .reviews-grid');
+      const message = document.createElement('p');
+      message.textContent = 'Отзывов об этом товаре пока нет.';
+      reviews.replaceChildren(message);
+      document.querySelector('#reviews .order-form__note').textContent = 'Отзывы о других товарах не используются для этой карточки.';
+      const faq = document.querySelector('.product-faq');
+      faq.querySelectorAll('details').forEach(item => item.remove());
+      const questions = [
+        ['Где посмотреть характеристики?', 'Основные сведения приведены в таблице выше. Дополнительные параметры и совместимость можно уточнить через форму заявки.'],
+        ['Как оформить заявку на этот товар?', 'Нажмите «Заказать в один клик» или «Перейти к заявке». Название выбранного товара подставится автоматически.'],
+        ['Выполняется ли реальная доставка?', 'Нет. Это учебный магазин: товары, цены и оформление заявки показаны для демонстрации. Данные не отправляются на сервер.']
+      ];
+      questions.forEach(([question, answer]) => {
+        const details = document.createElement('details');
+        const summary = document.createElement('summary');
+        summary.textContent = question;
+        const paragraph = document.createElement('p');
+        paragraph.textContent = answer;
+        details.append(summary, paragraph);
+        faq.insertBefore(details, document.getElementById('product-question').parentElement);
+      });
+    }
+  }
+}
+const requestProduct = document.getElementById('page-order-product');
+if (requestProduct) {
+  const selectedId = new URLSearchParams(window.location.search).get('product');
+  const selected = catalogProducts.find(item => item.id === selectedId);
+  if (selected) {
+    requestProduct.defaultValue = selected.name;
+    requestProduct.value = selected.name;
+  }
+}
