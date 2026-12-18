@@ -3,172 +3,35 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Товары для уютного рабочего места: лампа, блокнот и термокружка.">
-<title>Главная — ShopProject</title>
+<meta name="description" content="KEYFORM — мастерская механических клавиатур. Индивидуальная сборка, тюнинг, обслуживание, комплектующие и инструменты в Москве.">
+<meta name="theme-color" content="#f7f6f2">
+<title>Кастомные клавиатуры, сборка и обслуживание — KEYFORM</title>
+<link rel="icon" href="images/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/responsive.css">
-<script src="js/main.js" defer>
-</script>
+<script src="js/products.js" defer></script>
+<script src="js/main.js" defer></script>
 </head>
 <body id="top">
 <a class="skip-link" href="#main-content">Перейти к содержимому</a>
-<header class="site-header">
-<div class="site-header__inner">
-<a class="site-header__logo" href="index.html">ShopProject</a>
-<nav class="site-nav" aria-label="Основная навигация">
-<ul class="site-nav__list">
-<li class="site-nav__item">
-<a class="site-nav__link site-nav__link--active" href="index.html" aria-current="page">Главная</a>
-</li>
-<li class="site-nav__item">
-<a class="site-nav__link" href="catalog.html">Каталог</a>
-</li>
-<li class="site-nav__item">
-<a class="site-nav__link" href="product.html">Товар</a>
-</li>
-<li class="site-nav__item">
-<a class="site-nav__link" href="order.html">Заявка</a>
-</li>
-<li class="site-nav__item">
-<a class="site-nav__link" href="contacts.html">Контакты</a>
-</li>
-<li class="site-nav__item">
-<a class="site-nav__link" href="index.html#advantages">Преимущества</a>
-</li>
-</ul>
-</nav>
-</div>
-</header>
-<main class="page" id="main-content" tabindex="-1">
-<section class="hero">
-<div class="hero__content">
-<p class="hero__eyebrow">Детали для каждого дня</p>
-<h1 class="hero__title">Ваше место.<br>Ваш ритм.</h1>
-<p class="hero__text">Полезные вещи для работы, учёбы и небольших пауз. Соберите рабочее место, к которому хочется возвращаться.</p>
-<a class="button button--primary" href="#popular">Выбрать товары</a>
-</div>
-<picture class="hero__picture">
-<source type="image/png" srcset="images/lamp-480.png 480w, images/lamp-960.png 960w" sizes="(min-width: 768px) 45vw, 100vw">
-<img class="hero__image" src="images/lamp.svg" alt="Настольная лампа с регулируемым плафоном" width="480" height="320" fetchpriority="high">
-</picture>
-</section>
-<section class="section" id="popular">
-<h2 class="section__title">Популярные товары</h2>
-<div class="products-grid">
-<article class="product-card product-card--featured" data-category="light" data-price="2490">
-<img class="product-card__image" src="images/lamp.svg" alt="Настольная лампа" width="480" height="320" loading="lazy">
-<span class="product-card__badge">Хит</span>
-<h3 class="product-card__title">Настольная лампа</h3>
-<p class="product-card__description">Регулируемый свет для чтения и работы.</p>
-<p class="product-card__price">2 490 ₽</p>
-<div class="product-card__actions">
-<a class="product-card__link" href="product.html">Подробнее о лампе</a>
-<button class="button button--primary product-card__button" type="button" data-product="Настольная лампа">Заказать</button>
-</div>
-</article>
-<article class="product-card" data-category="accessories" data-price="590">
-<img class="product-card__image" src="images/notebook.svg" alt="Блокнот" width="480" height="320" loading="lazy">
-<h3 class="product-card__title">Блокнот</h3>
-<p class="product-card__description">Плотная бумага и удобная разметка в точку.</p>
-<p class="product-card__price">590 ₽</p>
-<div class="product-card__actions">
-<button class="button button--primary product-card__button" type="button" data-product="Блокнот">Заказать</button>
-</div>
-</article>
-<article class="product-card" data-category="accessories" data-price="1290">
-<img class="product-card__image" src="images/cup.svg" alt="Термокружка" width="480" height="320" loading="lazy">
-<h3 class="product-card__title">Термокружка</h3>
-<p class="product-card__description">Сохраняет температуру напитка в течение дня.</p>
-<p class="product-card__price">1 290 ₽</p>
-<div class="product-card__actions">
-<button class="button button--primary product-card__button" type="button" data-product="Термокружка">Заказать</button>
-</div>
-</article>
-</div>
-<p>
-<a href="catalog.html">Весь каталог →</a>
-</p>
-</section>
-<section class="section" id="advantages">
-<h2 class="section__title">Почему ShopProject</h2>
-<ul class="advantages">
-<li class="advantages__item">
-<h3>Продуманный выбор</h3>
-<p>Три полезных предмета без лишнего.</p>
-</li>
-<li class="advantages__item">
-<h3>Понятные условия</h3>
-<p>Стоимость и характеристики доступны до заказа.</p>
-</li>
-<li class="advantages__item">
-<h3>Удобная заявка</h3>
-<p>Оформите запрос на странице или в модальном окне.</p>
-</li>
-</ul>
-</section>
-<aside class="aside-info">
-<h2 class="aside-info__title">Учебный проект</h2>
-<p>Магазин создан для изучения HTML, CSS и JavaScript. Реальные продажи и оплата не производятся.</p>
-</aside>
-<p class="success-message" id="success-message" role="status" hidden>Демонстрационная заявка принята. Данные не отправлены на сервер.</p>
+<header class="site-header"><div class="container header-inner"><a class="brand" href="index.html" aria-label="KEYFORM — на главную"><img src="images/logo.svg" alt="" width="43" height="43"><span class="brand-name">keyform<small>KEYBOARD WORKSHOP</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Меню <span aria-hidden="true">☰</span></button><nav class="site-nav" id="site-nav" aria-label="Основная навигация"><ul><li><a href="index.html" aria-current="page">Главная</a></li><li><a href="services.html">Услуги</a></li><li><a href="catalog.html">Каталог</a></li><li><a href="reviews.html">Отзывы</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contacts.html">Контакты</a></li></ul></nav><a class="button button--small header-cta" href="order.html">Обсудить сборку <span aria-hidden="true">↗</span></a></div></header>
+<main id="main-content" tabindex="-1"><section class="hero"><div class="container"><div class="hero-grid"><div><p class="eyebrow">Независимая клавиатурная мастерская · Москва</p><h1>Не просто<br>клавиатура.<br><em>Ваша.</em></h1><p class="lead">Собираем, настраиваем и обслуживаем механические клавиатуры. Под ваш ритм, ваш звук и каждое нажатие.</p><div class="actions"><a class="button button--accent" href="services.html">Подобрать услугу <span aria-hidden="true">↗</span></a><a class="button button--outline" href="catalog.html">Комплектующие</a></div><p class="hero-note"><span aria-hidden="true"></span>От первой идеи до последнего настроенного свитча</p></div><div class="hero-art"><div class="art-label">Собрано по вашим ощущениям</div><img src="images/keyboard-hero.svg" alt="Кастомная механическая клавиатура: графитовый корпус, светлые кейкапы и терракотовые акценты" width="700" height="600" fetchpriority="high"><div class="art-caption"><span>KEYFORM / CUSTOM SERIES</span><span>65% · HOT-SWAP · HAND-TUNED</span></div></div></div><div class="trust-strip"><span><b>01</b> / Подбор без лишних трат</span><span><b>02</b> / Смета до начала работ</span><span><b>03</b> / Проверка каждой клавиши</span><span><b>04</b> / Поддержка после сборки</span></div></div></section>
+<section class="section" id="services"><div class="container"><div class="section-head"><div><p class="eyebrow">Что мы делаем</p><h2>Хороший тайпинг —<br>дело деталей.</h2></div><a class="text-link" href="services.html">Все услуги ↗</a></div><div class="service-grid"><article class="service-card service-card--featured"><span class="service-number">/ 01</span><h3>Сборка под вас</h3><p class="muted">Подберём совместимые компоненты, соберём и настроим клавиатуру под ваши задачи, звук и ощущения.</p><div class="service-bottom"><span class="price">от 4 900 ₽</span><a href="order.html?service=build">Обсудить <span aria-hidden="true">↗</span></a></div></article>
+<article class="service-card"><span class="service-number">/ 02</span><h3>Тюнинг и акустика</h3><p class="muted">Смажем свитчи, настроим стабилизаторы и уберём резонанс. Знакомая клавиатура — новые ощущения.</p><div class="service-bottom"><span class="price">от 2 500 ₽</span><a href="order.html?service=tune">Обсудить <span aria-hidden="true">↗</span></a></div></article>
+<article class="service-card"><span class="service-number">/ 03</span><h3>Уход и обслуживание</h3><p class="muted">Бережно очистим корпус и кейкапы, проверим плату и заменим изношенные компоненты.</p><div class="service-bottom"><span class="price">от 1 500 ₽</span><a href="order.html?service=care">Обсудить <span aria-hidden="true">↗</span></a></div></article>
+</div></div></section>
+<section class="section section--soft"><div class="container split"><div class="workshop-art"><img src="images/keycaps.svg" alt="Светлые и терракотовые кейкапы для индивидуальной сборки" width="700" height="600" loading="lazy"></div><div><p class="eyebrow">Осознанный кастом</p><h2>Сначала слушаем.<br>Потом собираем.</h2><p class="lead">Не существует одной лучшей клавиатуры. Есть та, которая подходит именно вам. Мы помогаем её найти — без лишнего усложнения.</p><ol class="step-list"><li><strong>Знакомимся с вашим сценарием</strong><p>Обсуждаем задачи, бюджет, размер и любимый звук.</p></li><li><strong>Согласовываем каждую деталь</strong><p>Объясняем выбор компонентов и фиксируем стоимость.</p></li><li><strong>Собираем и проверяем</strong><p>Настраиваем механику и тестируем каждую клавишу.</p></li></ol></div></div></section>
+<section class="section"><div class="container"><div class="section-head"><div><p class="eyebrow">Для ваших экспериментов</p><h2>Всё начинается<br>с правильных деталей.</h2></div><a class="text-link" href="catalog.html">В каталог · 12 позиций ↗</a></div><div class="product-grid product-grid--preview"><article class="product-card" data-id="linear" data-category="switches" data-price="1890" data-name="свитчи linear / 35 шт."><a class="product-art" href="product.html?id=linear" aria-label="Свитчи Linear / 35 шт."><img src="images/switch.svg" alt="Свитчи Linear / 35 шт." width="700" height="600" loading="lazy"><span class="tag">Комплект 35 шт.</span></a><div class="product-body"><p class="product-category">Переключатели</p><h3><a href="product.html?id=linear">Свитчи Linear / 35 шт.</a></h3><p>Плавный линейный ход без тактильного бугорка. Для мягкого, ровного набора.</p><p class="product-spec">45 г · 5 pin · линейные</p><div class="product-bottom"><span class="price">1 890 ₽</span><a class="button button--outline" href="order.html?product=linear">Выбрать <span aria-hidden="true">↗</span></a></div></div></article>
+<article class="product-card" data-id="caps" data-category="parts" data-price="4290" data-name="кейкапы sandstone"><a class="product-art" href="product.html?id=caps" aria-label="Кейкапы Sandstone"><img src="images/keycaps.svg" alt="Кейкапы Sandstone" width="700" height="600" loading="lazy"><span class="tag">RU / EN</span></a><div class="product-body"><p class="product-category">Кейкапы</p><h3><a href="product.html?id=caps">Кейкапы Sandstone</a></h3><p>Тёплая нейтральная палитра с терракотовыми акцентами. Кириллица и латиница.</p><p class="product-spec">PBT · Cherry · 136 клавиш</p><div class="product-bottom"><span class="price">4 290 ₽</span><a class="button button--outline" href="order.html?product=caps">Выбрать <span aria-hidden="true">↗</span></a></div></div></article>
+<article class="product-card" data-id="lube" data-category="tools" data-price="890" data-name="смазка 205g0 / 5 г"><a class="product-art" href="product.html?id=lube" aria-label="Смазка 205g0 / 5 г"><img src="images/lube.svg" alt="Смазка 205g0 / 5 г" width="700" height="600" loading="lazy"><span class="tag">Для плавного хода</span></a><div class="product-body"><p class="product-category">Обслуживание</p><h3><a href="product.html?id=lube">Смазка 205g0 / 5 г</a></h3><p>Густая смазка для направляющих свитчей и пластиковых частей стабилизаторов.</p><p class="product-spec">5 г · для линейных свитчей</p><div class="product-bottom"><span class="price">890 ₽</span><a class="button button--outline" href="order.html?product=lube">Выбрать <span aria-hidden="true">↗</span></a></div></div></article>
+</div></div></section>
+<section class="section section--soft"><div class="container"><div class="section-head"><div><p class="eyebrow">Обратная связь</p><h2>Ощущения важнее слов.<br>Но вот несколько.</h2></div><a class="text-link" href="reviews.html">Отзывы ↗</a></div><div class="review-grid"><article class="review-card"><div class="stars" aria-label="Оценка: 5 из 5">★★★★★</div><blockquote>«Хотел негромкую клавиатуру для работы. Помогли разобраться в свитчах и не навязывали дорогие детали. Получилось именно то ощущение, которое искал.»</blockquote><div class="review-author"><span class="avatar" aria-hidden="true">АК</span><div><strong>Алексей К.</strong><small>Сборка 65% · пример отзыва</small></div></div></article>
+<article class="review-card"><div class="stars" aria-label="Оценка: 5 из 5">★★★★★</div><blockquote>«Больше всего раздражал дребезг пробела. После настройки стабилизаторов звук стал ровным, а печатать заметно приятнее. Понравилось внимание к мелочам.»</blockquote><div class="review-author"><span class="avatar" aria-hidden="true">МВ</span><div><strong>Мария В.</strong><small>Тюнинг и акустика · пример отзыва</small></div></div></article>
+<article class="review-card"><div class="stars" aria-label="Оценка: 5 из 5">★★★★★</div><blockquote>«Принёс клавиатуру на чистку и замену нескольких свитчей. До начала работ объяснили, что будут делать и сколько это стоит. Всё понятно и без сюрпризов.»</blockquote><div class="review-author"><span class="avatar" aria-hidden="true">ДС</span><div><strong>Денис С.</strong><small>Обслуживание · пример отзыва</small></div></div></article>
+</div><p class="demo-caption">Примеры отзывов для демонстрации дизайна. Не являются отзывами реальных клиентов.</p></div></section>
+<section class="section"><div class="container faq-layout"><div><p class="eyebrow">Без сложных терминов</p><h2>Есть вопросы?<br>Это нормально.</h2><p class="lead" style="margin-top:22px">Собрали ответы, с которых обычно начинается знакомство с кастомом.</p><p style="margin-top:22px"><a class="text-link" href="faq.html">Все вопросы и ответы ↗</a></p></div><div><details><summary>Я не разбираюсь в клавиатурах. С чего начать?</summary><p>С того, как вы планируете пользоваться клавиатурой: работа, игры или всё сразу. Расскажите о бюджете, удобном размере и предпочтениях по звуку — поможем составить совместимый набор компонентов и объясним разницу без лишних терминов.</p></details><details><summary>Можно принести свою клавиатуру или детали?</summary><p>Да. Сначала уточним модель, состояние платы и совместимость компонентов. Если деталь не подходит или работа может повредить устройство, предупредим до начала. Стоимость работ с вашими деталями согласуем отдельно.</p></details><details><summary>Сколько стоит сборка и что входит в цену?</summary><p>Сборка начинается от 4 900 ₽ за работу: проверка совместимости, установка компонентов, базовая настройка стабилизаторов и тест клавиш. Комплектующие, пайка и поштучная смазка свитчей оплачиваются отдельно. Итоговую смету согласуем до начала работ.</p></details></div></div></section>
+<section class="section"><div class="container"><div class="cta"><div><p class="eyebrow">Начнём с разговора</p><h2>Ваш идеальный тайпинг<br>начинается здесь.</h2><p>Расскажите, что нравится. С деталями поможем мы.</p></div><a class="button button--accent" href="order.html">Обсудить проект <span aria-hidden="true">↗</span></a></div></div></section>
 </main>
-<footer class="site-footer">
-<div class="site-footer__inner">
-<p>© 2026 ShopProject · Учебный интернет-магазин</p>
-<a href="contacts.html#delivery">Доставка и самовывоз</a>
-<a href="#top">В начало страницы</a>
-</div>
-</footer>
-<dialog class="order-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
-<h2 class="order-dialog__title" id="order-dialog-title">Оформление заявки</h2>
-<form class="order-form" id="order-form" action="#" method="post" novalidate>
-<p class="order-form__note">Учебная демонстрация: данные никуда не отправляются. Обязательные поля отмечены *.</p>
-<input id="selected-product" name="product" type="hidden" >
-<fieldset class="order-form__group">
-<legend class="order-form__legend">Контактные данные</legend>
-<div class="order-form__field">
-<label class="order-form__label" for="order-name">Имя *</label>
-<input class="order-form__input" id="order-name" name="name" type="text" autocomplete="given-name" minlength="2" required>
-</div>
-<div class="order-form__field">
-<label class="order-form__label" for="order-email">E-mail *</label>
-<input class="order-form__input" id="order-email" name="email" type="email" autocomplete="email" required>
-</div>
-<div class="order-form__field">
-<label class="order-form__label" for="order-phone">Телефон *</label>
-<input class="order-form__input" id="order-phone" name="phone" type="tel" autocomplete="tel" pattern="[+]7 [(][0-9]{3}[)] [0-9]{3}-[0-9]{2}-[0-9]{2}" aria-describedby="order-phone-hint" required>
-<small class="order-form__hint" id="order-phone-hint">Формат: +7 (900) 000-00-00</small>
-</div>
-</fieldset>
-<div class="order-form__field">
-<label class="order-form__label" for="order-date">Желаемая дата связи</label>
-<input class="order-form__input" id="order-date" name="date" type="date">
-</div>
-<div class="order-form__field">
-<label class="order-form__label" for="order-topic">Тема обращения *</label>
-<select class="order-form__input" id="order-topic" name="topic" required>
-<option value="">Выберите тему</option>
-<option value="order">Заказ товара</option>
-<option value="consultation">Консультация</option>
-<option value="delivery">Доставка</option>
-</select>
-</div>
-<div class="order-form__field">
-<label class="order-form__label" for="order-comment">Комментарий</label>
-<textarea class="order-form__input" id="order-comment" name="comment" rows="3" maxlength="1000">
-</textarea>
-</div>
-<div class="order-form__field order-form__field--agreement">
-<input id="order-agreement" name="agreement" type="checkbox" required>
-<label for="order-agreement">Согласен на обработку персональных данных *</label>
-</div>
-<div class="order-form__actions">
-<button class="button button--secondary" id="close-order-dialog" type="button">Закрыть</button>
-<button class="button button--primary" type="submit">Отправить заявку</button>
-<button class="button" type="button" disabled>Онлайн-оплата недоступна</button>
-</div>
-</form>
-</dialog>
-<a class="back-to-top" href="#top" aria-label="Наверх">↑</a>
+<footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="index.html" aria-label="KEYFORM — на главную"><img src="images/logo.svg" alt="" width="43" height="43"><span class="brand-name">keyform<small>KEYBOARD WORKSHOP</small></span></a><p>Клавиатуры с характером.<br>Сборка, настройка и забота о деталях.</p></div><div><h2 class="footer-title">Мастерская</h2><ul class="footer-links"><li><a href="index.html">Главная</a></li><li><a href="services.html">Услуги</a></li><li><a href="about.html">О нас</a></li><li><a href="contacts.html">Контакты</a></li></ul></div><div><h2 class="footer-title">Полезное</h2><ul class="footer-links"><li><a href="catalog.html">Комплектующие</a></li><li><a href="reviews.html">Отзывы</a></li><li><a href="faq.html">Частые вопросы</a></li><li><a href="order.html">Обсудить сборку</a></li></ul></div><div class="footer-contact"><h2 class="footer-title">На связи</h2><p><a href="mailto:workshop@keyform.ru">workshop@keyform.ru</a></p><p>Москва, ул. Покровка, 27<br><small>Ежедневно, 11:00–20:00 · по записи</small></p><p><small>Демонстрационные контакты учебного проекта.</small></p></div></div><div class="footer-bottom"><span>© 2026 KEYFORM. Все права защищены.</span><span>Сделано с вниманием к каждому нажатию.</span></div></div></footer>
 </body>
 </html>

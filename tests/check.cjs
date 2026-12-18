@@ -22,7 +22,8 @@ for (const name of pages) {
   }
   for (const [, url] of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
     if (/^(?:https?:|mailto:|tel:|data:)/.test(url)) continue;
-    const [file, fragment] = url.split('#');
+    const [pathname, fragment] = url.split('#');
+    const file = pathname.split('?')[0];
     const target = path.resolve(root, file || name);
     assert.ok(fs.existsSync(target), `${name}: missing resource ${url}`);
     if (fragment) {

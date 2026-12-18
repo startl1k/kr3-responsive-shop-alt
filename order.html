@@ -3,163 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Демонстрационная форма заявки с контактными данными и проверкой полей.">
-<title>Оформление заявки — ShopProject</title>
+<meta name="description" content="Демонстрационная заявка KEYFORM: индивидуальная сборка, тюнинг, чистка клавиатуры или подбор комплектующих. Без отправки данных.">
+<meta name="theme-color" content="#f7f6f2">
+<title>Обсудить сборку или обслуживание — KEYFORM</title>
+<link rel="icon" href="images/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/responsive.css">
-<script src="js/main.js" defer>
-</script>
+<script src="js/products.js" defer></script>
+<script src="js/main.js" defer></script>
 </head>
 <body id="top">
 <a class="skip-link" href="#main-content">Перейти к содержимому</a>
-<header class="site-header">
-<div class="site-header__inner">
-<a class="site-header__logo" href="index.html">ShopProject</a>
-<nav class="site-nav" aria-label="Основная навигация">
-<ul class="site-nav__list">
-<li class="site-nav__item">
-<a class="site-nav__link" href="index.html">Главная</a>
-</li>
-<li class="site-nav__item">
-<a class="site-nav__link" href="catalog.html">Каталог</a>
-</li>
-<li class="site-nav__item">
-<a class="site-nav__link" href="product.html">Товар</a>
-</li>
-<li class="site-nav__item">
-<a class="site-nav__link site-nav__link--active" href="order.html" aria-current="page">Заявка</a>
-</li>
-<li class="site-nav__item">
-<a class="site-nav__link" href="contacts.html">Контакты</a>
-</li>
-<li class="site-nav__item">
-<a class="site-nav__link" href="index.html#advantages">Преимущества</a>
-</li>
-</ul>
-</nav>
-</div>
-</header>
-<main class="page" id="main-content" tabindex="-1">
-<nav class="breadcrumbs" aria-label="Хлебные крошки">
-<ol class="breadcrumbs__list">
-<li class="breadcrumbs__item">
-<a href="index.html">Главная</a>
-</li>
-<li class="breadcrumbs__item">
-<span aria-current="page">Оформление заявки</span>
-</li>
-</ol>
-</nav>
-<h1 class="page__title">Оформление заявки</h1>
-<section class="section section--narrow" aria-labelledby="order-page-title">
-<h2 class="section__title" id="order-page-title">Ваши контактные данные</h2>
-<form class="order-form" id="page-order-form" action="#" method="post" novalidate>
-<p class="order-form__note">Учебная демонстрация: данные никуда не отправляются. Обязательные поля отмечены *.</p>
-<input id="page-order-product" name="product" type="text" value="Настольная лампа" aria-label="Выбранный товар" readonly>
-<fieldset class="order-form__group">
-<legend class="order-form__legend">Контактные данные</legend>
-<div class="order-form__field">
-<label class="order-form__label" for="page-order-name">Имя *</label>
-<input class="order-form__input" id="page-order-name" name="name" type="text" autocomplete="given-name" minlength="2" required>
-</div>
-<div class="order-form__field">
-<label class="order-form__label" for="page-order-email">E-mail *</label>
-<input class="order-form__input" id="page-order-email" name="email" type="email" autocomplete="email" required>
-</div>
-<div class="order-form__field">
-<label class="order-form__label" for="page-order-phone">Телефон *</label>
-<input class="order-form__input" id="page-order-phone" name="phone" type="tel" autocomplete="tel" pattern="[+]7 [(][0-9]{3}[)] [0-9]{3}-[0-9]{2}-[0-9]{2}" aria-describedby="page-order-phone-hint" required>
-<small class="order-form__hint" id="page-order-phone-hint">Формат: +7 (900) 000-00-00</small>
-</div>
-</fieldset>
-<div class="order-form__field">
-<label class="order-form__label" for="page-order-date">Желаемая дата связи</label>
-<input class="order-form__input" id="page-order-date" name="date" type="date">
-</div>
-<div class="order-form__field">
-<label class="order-form__label" for="page-order-topic">Тема обращения *</label>
-<select class="order-form__input" id="page-order-topic" name="topic" required>
-<option value="">Выберите тему</option>
-<option value="order">Заказ товара</option>
-<option value="consultation">Консультация</option>
-<option value="delivery">Доставка</option>
-</select>
-</div>
-<div class="order-form__field">
-<label class="order-form__label" for="page-order-comment">Комментарий</label>
-<textarea class="order-form__input" id="page-order-comment" name="comment" rows="3" maxlength="1000">
-</textarea>
-</div>
-<div class="order-form__field order-form__field--agreement">
-<input id="page-order-agreement" name="agreement" type="checkbox" required>
-<label for="page-order-agreement">Согласен на обработку персональных данных *</label>
-</div>
-<div class="order-form__actions">
-<button class="button button--secondary" type="reset">Очистить</button>
-<button class="button button--primary" type="submit">Отправить заявку</button>
-<button class="button" type="button" disabled>Онлайн-оплата недоступна</button>
-</div>
-</form>
-</section>
-<p class="success-message" id="success-message" role="status" hidden>Демонстрационная заявка принята. Данные не отправлены на сервер.</p>
+<header class="site-header"><div class="container header-inner"><a class="brand" href="index.html" aria-label="KEYFORM — на главную"><img src="images/logo.svg" alt="" width="43" height="43"><span class="brand-name">keyform<small>KEYBOARD WORKSHOP</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Меню <span aria-hidden="true">☰</span></button><nav class="site-nav" id="site-nav" aria-label="Основная навигация"><ul><li><a href="index.html">Главная</a></li><li><a href="services.html">Услуги</a></li><li><a href="catalog.html">Каталог</a></li><li><a href="reviews.html">Отзывы</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contacts.html">Контакты</a></li></ul></nav><a class="button button--small header-cta" href="order.html">Обсудить сборку <span aria-hidden="true">↗</span></a></div></header>
+<main id="main-content" tabindex="-1"><div class="container"><nav class="breadcrumb" aria-label="Хлебные крошки"><a href="index.html">Главная</a><span aria-hidden="true">/</span><span>Расскажите, что вам нравится.</span></nav><div class="page-intro"><p class="eyebrow">Заявка / первый шаг</p><h1>Расскажите,<br>что вам нравится.</h1><p class="lead">Есть готовая идея или только желание печатать с удовольствием? Начнём с этого.</p></div></div><section class="section" style="padding-top:0"><div class="container"><p class="notice">Демонстрационная форма: данные не отправляются и не сохраняются. Оплата не производится. Можно использовать вымышленные контактные данные для проверки.</p><div class="form-layout"><div class="form-panel"><form id="request-form"><div class="form-grid"><div class="field"><label for="customer-name">Как к вам обращаться *</label><input id="customer-name" name="name" autocomplete="given-name" minlength="2" maxlength="80" placeholder="Ваше имя" required></div><div class="field"><label for="customer-email">Электронная почта *</label><input id="customer-email" name="email" type="email" autocomplete="email" maxlength="150" placeholder="you@domain.ru" required></div><div class="field field--full"><label for="request-service">Что вас интересует</label><select id="request-service" name="service"><option value="consult">Помогите определиться</option><option value="build">Сборка под вас — от 4 900 ₽</option><option value="tune">Тюнинг и акустика — от 2 500 ₽</option><option value="care">Уход и обслуживание — от 1 500 ₽</option><option value="parts">Комплектующие и инструменты</option></select></div><div class="field field--full" id="selected-product-field" hidden><label for="selected-product">Выбранный товар</label><input id="selected-product" name="product" readonly></div><div class="field field--full"><label for="customer-message">О вашей идее *</label><textarea id="customer-message" name="message" minlength="10" maxlength="3000" placeholder="Какая у вас клавиатура? Что хочется изменить? Есть ли пожелания по звуку и бюджету?" required></textarea><small class="muted">Не менее 10 символов. Поля со звёздочкой обязательны.</small></div><label class="check field--full"><input type="checkbox" name="demo-consent" required> Я понимаю, что это учебная форма: заявка не будет отправлена и мастерская не свяжется со мной.</label><button class="button button--accent" type="submit">Проверить заявку <span aria-hidden="true">↗</span></button></div></form><div class="form-success" id="form-success" role="status" tabindex="-1" hidden><h2>Всё заполнено верно.</h2><p>Демонстрационная проверка завершена. Заявка не отправлена, ваши данные не сохранены.</p><button class="button button--outline" id="new-request" type="button" style="margin-top:22px">Заполнить ещё раз</button></div></div><aside class="form-aside"><p class="eyebrow">Как это будет работать</p><h2>Без спешки.<br>По шагам.</h2><ol class="step-list"><li><strong>Уточним задачу</strong><p>Размер, сценарий использования, звук и бюджет.</p></li><li><strong>Предложим варианты</strong><p>Объясним отличия и проверим совместимость.</p></li><li><strong>Согласуем смету</strong><p>Отдельно детали, работа и возможная доставка.</p></li></ol><p class="demo-caption">Сейчас это демонстрация процесса. Отправка заявок не подключена.</p></aside></div></div></section>
 </main>
-<footer class="site-footer">
-<div class="site-footer__inner">
-<p>© 2026 ShopProject · Учебный интернет-магазин</p>
-<a href="contacts.html#delivery">Доставка и самовывоз</a>
-<a href="#top">В начало страницы</a>
-</div>
-</footer>
-<dialog class="order-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
-<h2 class="order-dialog__title" id="order-dialog-title">Оформление заявки</h2>
-<form class="order-form" id="order-form" action="#" method="post" novalidate>
-<p class="order-form__note">Учебная демонстрация: данные никуда не отправляются. Обязательные поля отмечены *.</p>
-<input id="selected-product" name="product" type="hidden" >
-<fieldset class="order-form__group">
-<legend class="order-form__legend">Контактные данные</legend>
-<div class="order-form__field">
-<label class="order-form__label" for="order-name">Имя *</label>
-<input class="order-form__input" id="order-name" name="name" type="text" autocomplete="given-name" minlength="2" required>
-</div>
-<div class="order-form__field">
-<label class="order-form__label" for="order-email">E-mail *</label>
-<input class="order-form__input" id="order-email" name="email" type="email" autocomplete="email" required>
-</div>
-<div class="order-form__field">
-<label class="order-form__label" for="order-phone">Телефон *</label>
-<input class="order-form__input" id="order-phone" name="phone" type="tel" autocomplete="tel" pattern="[+]7 [(][0-9]{3}[)] [0-9]{3}-[0-9]{2}-[0-9]{2}" aria-describedby="order-phone-hint" required>
-<small class="order-form__hint" id="order-phone-hint">Формат: +7 (900) 000-00-00</small>
-</div>
-</fieldset>
-<div class="order-form__field">
-<label class="order-form__label" for="order-date">Желаемая дата связи</label>
-<input class="order-form__input" id="order-date" name="date" type="date">
-</div>
-<div class="order-form__field">
-<label class="order-form__label" for="order-topic">Тема обращения *</label>
-<select class="order-form__input" id="order-topic" name="topic" required>
-<option value="">Выберите тему</option>
-<option value="order">Заказ товара</option>
-<option value="consultation">Консультация</option>
-<option value="delivery">Доставка</option>
-</select>
-</div>
-<div class="order-form__field">
-<label class="order-form__label" for="order-comment">Комментарий</label>
-<textarea class="order-form__input" id="order-comment" name="comment" rows="3" maxlength="1000">
-</textarea>
-</div>
-<div class="order-form__field order-form__field--agreement">
-<input id="order-agreement" name="agreement" type="checkbox" required>
-<label for="order-agreement">Согласен на обработку персональных данных *</label>
-</div>
-<div class="order-form__actions">
-<button class="button button--secondary" id="close-order-dialog" type="button">Закрыть</button>
-<button class="button button--primary" type="submit">Отправить заявку</button>
-<button class="button" type="button" disabled>Онлайн-оплата недоступна</button>
-</div>
-</form>
-</dialog>
-<a class="back-to-top" href="#top" aria-label="Наверх">↑</a>
+<footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="index.html" aria-label="KEYFORM — на главную"><img src="images/logo.svg" alt="" width="43" height="43"><span class="brand-name">keyform<small>KEYBOARD WORKSHOP</small></span></a><p>Клавиатуры с характером.<br>Сборка, настройка и забота о деталях.</p></div><div><h2 class="footer-title">Мастерская</h2><ul class="footer-links"><li><a href="index.html">Главная</a></li><li><a href="services.html">Услуги</a></li><li><a href="about.html">О нас</a></li><li><a href="contacts.html">Контакты</a></li></ul></div><div><h2 class="footer-title">Полезное</h2><ul class="footer-links"><li><a href="catalog.html">Комплектующие</a></li><li><a href="reviews.html">Отзывы</a></li><li><a href="faq.html">Частые вопросы</a></li><li><a href="order.html">Обсудить сборку</a></li></ul></div><div class="footer-contact"><h2 class="footer-title">На связи</h2><p><a href="mailto:workshop@keyform.ru">workshop@keyform.ru</a></p><p>Москва, ул. Покровка, 27<br><small>Ежедневно, 11:00–20:00 · по записи</small></p><p><small>Демонстрационные контакты учебного проекта.</small></p></div></div><div class="footer-bottom"><span>© 2026 KEYFORM. Все права защищены.</span><span>Сделано с вниманием к каждому нажатию.</span></div></div></footer>
 </body>
 </html>
